@@ -1,0 +1,36 @@
+/* Mulish Font  */
+@import url('https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+/* Plus Jakarta Sans */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+/* Hind Siliguri */
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap');
+
+/* daisyui and tailwindcss */
+@import "tailwindcss";
+@plugin "daisyui";
+
+
+/* mulish-font class */
+.mulish-font {
+  font-family: "Mulish", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
+.plus-jakarta {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
+/* hind siliguri */
+.hind-siliguri {
+  font-family: "Hind Siliguri", sans-serif;
+  font-style: normal;
+}
+
+nav .active {
+  text-decoration: underline;
+}
