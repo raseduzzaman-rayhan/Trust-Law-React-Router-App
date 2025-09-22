@@ -31,7 +31,9 @@ const MyBookings = () => {
         <div className="max-w-6xl min-h-screen mx-auto p-6 space-y-6">
             {/* charts */}
             <div className="">
-                <Recharts bookedList={bookedList}></Recharts>
+                {
+                    bookedList.length > 0 && <Recharts bookedList={bookedList}></Recharts>
+                }
             </div>
 
             {/* Header */}

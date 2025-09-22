@@ -15,29 +15,38 @@ const colors = [
     '#0088FE', '#FFBB28', '#00C49F', '#FF8042'
 ];
 
-// Custom Mountain-Triangle Bar
-const MountainBar = ({ x, y, width, height, fill }) => {
-    const baseWidth = width * 0.6;
-    const peakOffset = 0;
 
-    const points = [
-        `${x + (width - baseWidth) / 2},${y + height}`,   // left base
-        `${x + width / 2},${y - peakOffset}`,             // top peak
-        `${x + width - (width - baseWidth) / 2},${y + height}` // right base
-    ].join(" ");
+
+// Custom Sharp Mountain Peak Bar
+const MountainPeakBar = ({ x, y, width, height, fill }) => {
+    const peakX = x + width / 2;
+    const peakY = y;
+    const baseLeftX = x;
+    const baseRightX = x + width;
+    const baseY = y + height;
+
+    // Left slope + Right slope দিয়ে sharp mountain বানানো
+    const path = `
+        M ${baseLeftX},${baseY}
+        Q ${peakX},${y + height / 2} ${peakX},${peakY}
+        Q ${peakX},${y + height / 2} ${baseRightX},${baseY}
+        Z
+    `;
 
     return (
         <g>
             <defs>
                 <linearGradient id={`grad-${x}`} x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor={fill} stopOpacity={0.8} />
-                    <stop offset="100%" stopColor={fill} stopOpacity={0.3} />
+                    <stop offset="0%" stopColor={fill} stopOpacity={0.9} />
+                    <stop offset="100%" stopColor={fill} stopOpacity={0.4} />
                 </linearGradient>
             </defs>
-            <polygon points={points} fill={`url(#grad-${x})`} stroke={fill} strokeWidth="1" />
+            <path d={path} fill={`url(#grad-${x})`} stroke={fill} strokeWidth="1" />
         </g>
     );
 };
+
+
 
 const Recharts = ({ bookedList }) => {
     return (
@@ -50,7 +59,8 @@ const Recharts = ({ bookedList }) => {
                 <XAxis dataKey="name" textAnchor="middle" height={100} interval={0} />
                 <YAxis />
                 <Tooltip />
-                <Bar dataKey="consultationFee" shape={<MountainBar />}>
+                {/* <Bar dataKey="consultationFee" shape={<MountainBar />}> */}
+                <Bar dataKey="consultationFee" shape={<MountainPeakBar />}>
                     {bookedList.map((entry, index) => (
                         <Cell key={index} fill={colors[index % colors.length]} />
                     ))}
